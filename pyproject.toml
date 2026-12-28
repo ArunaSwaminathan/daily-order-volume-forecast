@@ -1,0 +1,26 @@
+[project]
+name = "daily-order-volume-forecast"
+version = "0.1.0"
+description = "Forecasts daily order volume 1 to 8 days ahead with a calibrated P10-P90 range for staffing, plus explainable outlier-risk flags."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.0",
+    "lightgbm>=4.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
